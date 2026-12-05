@@ -136,6 +136,7 @@ class BackgroundDownload(Thread):
         finally:
             if tempname and os.path.exists(tempname):
                 os.unlink(tempname)
+            self.after_download() #unzip important!
             self.finished = True
 
     def after_download(self):
