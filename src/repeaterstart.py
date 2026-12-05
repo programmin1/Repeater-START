@@ -969,7 +969,7 @@ class UI(Gtk.ApplicationWindow):
                   'MODE': str(rpt.mode), 'PL': str(rpt.pl), 'PLDECODE': str(getattr(rpt, 'decode', '')),
                   'DISABLED': bool(rpt.isDown()), 'URL': str(rpt.url)}
         (pro / 'base.data.js').write_text('\n'.join(f'{key}={json.dumps(value)};' for key, value in values.items()))
-        subprocess.Popen([sys.executable, asset('HelpDialog.py')])
+        help = HelpDialog(self, el.repeater)
 
 
 

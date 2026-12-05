@@ -4,18 +4,22 @@
 block_cipher = None
 
 binaries = [
-    ('C:/msys64/mingw64/lib/gio/modules/libgiognomeproxy.dll', 'lib/gio/modules'),
-    ('C:/msys64/mingw64/lib/gio/modules/libgiolibproxy.dll', 'lib/gio/modules'),
-    ('C:/msys64/mingw64/lib/gio/modules/libgiognutls.dll', 'lib/gio/modules'),
-    ('C:/msys64/mingw64/lib/gio/modules/libgioopenssl.dll', 'lib/gio/modules'),
+    ('C:/msys64/ucrt64/lib/gio/modules/libgiognomeproxy.dll', 'lib/gio/modules'),
+    ('C:/msys64/ucrt64/lib/gio/modules/libgiolibproxy.dll', 'lib/gio/modules'),
+    ('C:/msys64/ucrt64/lib/gio/modules/libgiognutls.dll', 'lib/gio/modules'),
+    ('C:/msys64/ucrt64/lib/gio/modules/libgioopenssl.dll', 'lib/gio/modules'),
     # These should be picked up by dependency analysis of the above modules, but don't seem to be...
-    ('C:/msys64/mingw64/bin/libgnutls-30.dll', '.'),
-    ('C:/msys64/mingw64/bin/libintl-8.dll', '.'),
-    ('C:/msys64/mingw64/bin/libproxy-1.dll', '.'),
+    ('C:/msys64/ucrt64/bin/libgnutls-30.dll', '.'),
+    ('C:/msys64/ucrt64/bin/libintl-8.dll', '.'),
+    ('C:/msys64/ucrt64/bin/libproxy-1.dll', '.'),
+    ('C:/msys64/ucrt64/bin/libshumate-1.0-1.dll', '.')
 ]
 hiddenimports = []
 datas = [
-     ('C:/msys64/mingw64/lib/gio/modules/giomodule.cache', 'lib/gio/modules'),
+     ('C:/msys64/ucrt64/lib/gio/modules/giomodule.cache', 'lib/gio/modules'),
+     ('C:/msys64/ucrt64/lib/girepository-1.0/Shumate-1.0.typelib', 'gi_typelibs'),
+      ('C:/msys64/ucrt64/share/icons/Adwaita', 'share/icons/Adwaita'),
+    ('C:/msys64/ucrt64/share/icons/hicolor', 'share/icons/hicolor'),
     # Collect data (for when code is fixed not to assume current working directory)
     ('src/locateme.svg', '.'),
     ('src/mapbox.svg', '.'),
@@ -36,7 +40,16 @@ a = Analysis(['src/repeaterstart.py'],
              datas=datas,
              hiddenimports=hiddenimports,
              hookspath=['./extra-hooks/'],
-             hooksconfig={},
+             hooksconfig={
+                'gi': {
+                    'module-versions': {
+                        'Gtk': '4.0',
+                        'Gdk': '4.0',
+                        'Gsk': '4.0',
+                        'Shumate': '1.0',
+                    },
+                },
+            },
              runtime_hooks=[],
              excludes=[],
              win_no_prefer_redirects=False,

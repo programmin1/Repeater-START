@@ -25,12 +25,23 @@ Then just run "python3 repeaterstart.py"
 
 Windows:
 
-Much of this will run on Windows. Check out the "windows" branch which has Geoclue locate-me button removed, and runs in msys2.
+Much of this will run on Windows. Check out the "windowsGTK4" branch which has Geoclue locate-me button removed, and runs in msys2.
 
 ```
-pacman -S mingw-w64-x86_64-osm-gps-map
-pacman -S python3
-pacman -S mingw-w64-x86_64-python-gobject
+ pacman -S --needed \
+  mingw-w64-ucrt-x86_64-python \
+  mingw-w64-ucrt-x86_64-python-urllib3 \
+  mingw-w64-ucrt-x86_64-python-gobject \
+  mingw-w64-ucrt-x86_64-gtk4 \
+  mingw-w64-ucrt-x86_64-libshumate \
+  mingw-w64-ucrt-x86_64-libadwaita \
+  mingw-w64-ucrt-x86_64-python-certifi \
+  mingw-w64-ucrt-x86_64-python-cairo \
+  mingw-w64-ucrt-x86_64-graphene mingw-w64-ucrt-x86_64-pango \
+  mingw-w64-ucrt-x86_64-gdk-pixbuf2 \
+  mingw-w64-ucrt-x86_64-glib-networking \
+  mingw-w64-ucrt-x86_64-libproxy \
+  mingw-w64-ucrt-x86_64-gdk-pixbuf2
 ```
 
 are requirements, for the map library and Python. Run with mingw python in the msys2 console:

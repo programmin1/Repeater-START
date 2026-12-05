@@ -91,8 +91,8 @@ class SettingsDialog:
         limits.append(self.minimum)
         limits.append(self.maximum)
         box.append(limits)
-        self.mobile = Gtk.CheckButton(label='Download repeater updates on mobile data', active=self.getAllowMobile())
-        box.append(self.mobile)
+        #self.mobile = Gtk.CheckButton(label='Download repeater updates on mobile data', active=self.getAllowMobile())
+        #box.append(self.mobile)
         box.append(Gtk.Label(label='Repeater sources', xalign=0))
         self.repolist = Gtk.ListBox()
         scrolled = Gtk.ScrolledWindow(child=self.repolist, vexpand=True, min_content_height=120)
@@ -207,7 +207,7 @@ class SettingsDialog:
             return True
         self.config['ViewOptions'].update({'unitsLength': 'km' if self.km.get_active() else 'mi',
                                           'filterMin': low, 'filterMax': high})
-        self.config['DownloadOptions']['mobile'] = str(self.mobile.get_active())
+        #self.config['DownloadOptions']['mobile'] = str(self.mobile.get_active())
         self.writeSettings()
         self.close()
         self.parentWin.displayNodes()
