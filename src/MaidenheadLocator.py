@@ -19,7 +19,7 @@ def locatorToLatLng(locator):
 	elif re.match(r"^[A-R]{2}[0-9]{2}[A-X]{2}[0-9]{2}[A-X]{2}$", locator):
 		values = {
 			'lng': (ord(locator[0]) - ord('A')) * 20 + (ord(locator[2]) - ord('0'))*2 + (ord(locator[4]) - ord('A') ) / 12 + (ord(locator[6]) - ord('0') ) / 120 + (ord(locator[8]) - ord('A') +.5) / 120 / 24 - 180,
-			'lat': (ord(locator[1]) - ord('A')) * 10 + (ord(locator[3]) - ord('0')) + (ord(locator[5]) - ord('A') )/24 + (ord(locator[7]) - ord('0') ) / 240 + (ord(locator[9]) - ord('A') +.5) / 240 / 224 - 90
+			'lat': (ord(locator[1]) - ord('A')) * 10 + (ord(locator[3]) - ord('0')) + (ord(locator[5]) - ord('A') )/24 + (ord(locator[7]) - ord('0') ) / 240 + (ord(locator[9]) - ord('A') +.5) / 240 / 24 - 90
 		}
 	return values
 
